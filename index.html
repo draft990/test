@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GOLDEN VAULT · бесплатные деньги</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #0a0a0a;
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    /* Основная карточка — чёрный премиум */
+    .vault-card {
+      max-width: 820px;
+      width: 100%;
+      background: #0f0f0f;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 2.5rem;
+      padding: 3rem 2.5rem;
+      box-shadow: 
+        0 30px 50px -15px rgba(0, 0, 0, 0.8),
+        0 0 0 1px rgba(212, 175, 55, 0.15) inset,
+        0 0 40px rgba(212, 175, 55, 0.1);
+      backdrop-filter: blur(4px);
+      transition: box-shadow 0.3s ease;
+      text-align: center;
+    }
+
+    .vault-card:hover {
+      box-shadow: 
+        0 40px 60px -15px #000,
+        0 0 0 1px rgba(212, 175, 55, 0.4) inset,
+        0 0 60px rgba(212, 175, 55, 0.2);
+    }
+
+    /* Золотой акцент — логотип / заголовок */
+    .gold-emblem {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 0.75rem;
+    }
+
+    .gold-emblem span {
+      font-size: 3rem;
+      line-height: 1;
+      filter: drop-shadow(0 0 12px rgba(255, 215, 0, 0.5));
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #f5e7b2;
+      text-shadow: 0 2px 8px rgba(212, 175, 55, 0.4);
+      background: linear-gradient(135deg, #f9f1d9 0%, #d4af37 45%, #b8860b 80%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+    }
+
+    .subhead {
+      color: #ab9e7a;
+      font-size: 1.15rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-weight: 400;
+      margin-bottom: 2.5rem;
+      border-bottom: 1px dashed rgba(212, 175, 55, 0.4);
+      padding-bottom: 1.2rem;
+    }
+
+    /* Денежный блок — доллары */
+    .money-display {
+      background: #080808;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 2rem;
+      padding: 1.8rem 1.5rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 0 30px rgba(212, 175, 55, 0.1) inset, 0 8px 0 #000000;
+    }
+
+    .cash-amount {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: center;
+      gap: 0.25rem 0.5rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .cash-amount .dollar-sign {
+      font-size: 3.2rem;
+      font-weight: 600;
+      color: #d4af37;
+      text-shadow: 0 0 15px #d4af37;
+      line-height: 1;
+    }
+
+    .cash-amount .number {
+      font-size: 5.5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #f5e7b2;
+      text-shadow: 0 0 20px rgba(212, 175, 55, 0.7);
+      line-height: 1;
+      font-family: 'Inter', 'Courier New', monospace;
+    }
+
+    .cash-amount .currency {
+      font-size: 2rem;
+      font-weight: 500;
+      color: #d4af37;
+      text-shadow: 0 0 10px #b8860b;
+    }
+
+    .cash-caption {
+      font-size: 1rem;
+      color: #9b8e6b;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-weight: 400;
+    }
+
+    /* Кнопка — золото, премиум */
+    .claim-btn {
+      display: inline-block;
+      width: 100%;
+      max-width: 380px;
+      margin: 0.5rem auto 1.5rem;
+      padding: 1.25rem 2rem;
+      background: linear-gradient(145deg, #d4af37, #b8860b);
+      border: none;
+      border-radius: 3rem;
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #0a0a0a;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 
+        0 12px 25px -8px #b8860b,
+        0 0 0 1px rgba(255, 215, 0, 0.6) inset,
+        0 2px 0 #7a5e0e;
+      transition: all 0.15s ease;
+      font-family: inherit;
+      border: 1px solid #f9e076;
+    }
+
+    .claim-btn:hover {
+      background: linear-gradient(145deg, #e6c34a, #c49b1a);
+      box-shadow: 
+        0 18px 30px -8px #b8860b,
+        0 0 0 1px #f9e076 inset,
+        0 2px 0 #7a5e0e;
+      transform: scale(1.01);
+    }
+
+    .claim-btn:active {
+      transform: scale(0.98);
+      box-shadow: 0 6px 15px -5px #b8860b, 0 0 0 1px #d4af37 inset;
+    }
+
+    /* Мелкий текст и детали */
+    .fine-print {
+      font-size: 0.75rem;
+      color: #5f5540;
+      margin-top: 1.8rem;
+      letter-spacing: 0.3px;
+      border-top: 1px solid rgba(212, 175, 55, 0.2);
+      padding-top: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem 2rem;
+    }
+
+    .fine-print span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .fine-print i {
+      color: #b8860b;
+      font-style: normal;
+      font-size: 1rem;
+      filter: drop-shadow(0 0 6px gold);
+    }
+
+    /* Декоративные «золотые» точки */
+    .gold-dots {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin: 1.2rem 0 0.5rem;
+    }
+
+    .gold-dots div {
+      width: 6px;
+      height: 6px;
+      background: #d4af37;
+      border-radius: 50%;
+      box-shadow: 0 0 10px #d4af37;
+      opacity: 0.7;
+    }
+
+    /* Адаптив */
+    @media (max-width: 560px) {
+      .vault-card {
+        padding: 2rem 1.25rem;
+        border-radius: 1.8rem;
+      }
+      h1 {
+        font-size: 2rem;
+      }
+      .cash-amount .number {
+        font-size: 3.5rem;
+      }
+      .cash-amount .dollar-sign {
+        font-size: 2.2rem;
+      }
+      .cash-amount .currency {
+        font-size: 1.4rem;
+      }
+      .claim-btn {
+        font-size: 1.2rem;
+        padding: 1rem 1.25rem;
+      }
+      .subhead {
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="vault-card">
+    <!-- золотой символ -->
+    <div class="gold-emblem">
+      <span>💰</span>
+      <span>🏆</span>
+      <span>💎</span>
+    </div>
+
+    <h1>GOLDEN VAULT</h1>
+    <div class="subhead">эксклюзивный доступ · premium</div>
+
+    <!-- Денежный блок: доллары -->
+    <div class="money-display">
+      <div class="cash-amount">
+        <span class="dollar-sign">$</span>
+        <span class="number">10,000</span>
+        <span class="currency">USD</span>
+      </div>
+      <div class="cash-caption">бесплатный стартовый бонус</div>
+    </div>
+
+    <!-- Кнопка "получить" -->
+    <button class="claim-btn" id="claimBtn">получить деньги</button>
+
+    <!-- Декоративные золотые точки -->
+    <div class="gold-dots">
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+
+    <!-- Мелкие условия / премиум-детали -->
+    <div class="fine-print">
+      <span><i>✦</i> мгновенное зачисление</span>
+      <span><i>✦</i> без комиссии</span>
+      <span><i>✦</i> premium-статус</span>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const btn = document.getElementById('claimBtn');
+      // Долларовая анимация при клике — просто для настроения
+      btn.addEventListener('click', function() {
+        // Меняем текст и создаём эффект «зачисления»
+        const originalText = btn.innerText;
+        btn.innerText = '✅ ЗАЧИСЛЕНО!';
+        btn.style.background = 'linear-gradient(145deg, #f9e076, #d4af37)';
+        btn.style.color = '#0a0a0a';
+        btn.style.pointerEvents = 'none';
+
+        // Небольшой "денежный дождь" из символов доллара
+        for (let i = 0; i < 12; i++) {
+          const dollar = document.createElement('div');
+          dollar.textContent = '$';
+          dollar.style.position = 'fixed';
+          dollar.style.left = Math.random() * 100 + '%';
+          dollar.style.top = '-5%';
+          dollar.style.color = '#d4af37';
+          dollar.style.fontSize = (Math.random() * 30 + 18) + 'px';
+          dollar.style.fontWeight = '800';
+          dollar.style.opacity = '0.9';
+          dollar.style.textShadow = '0 0 15px gold';
+          dollar.style.pointerEvents = 'none';
+          dollar.style.zIndex = '9999';
+          dollar.style.transition = 'transform 2s ease-in, opacity 2s ease-in';
+          dollar.style.transform = 'rotate(0deg)';
+          document.body.appendChild(dollar);
+
+          // Анимация падения
+          requestAnimationFrame(() => {
+            dollar.style.transform = `translateY(${window.innerHeight + 200}px) rotate(${Math.random() * 360}deg)`;
+            dollar.style.opacity = '0';
+          });
+
+          // Удаление через 2 секунды
+          setTimeout(() => {
+            if (dollar.parentNode) dollar.remove();
+          }, 2000);
+        }
+
+        // Возврат кнопки в исходное состояние через 4 секунды
+        setTimeout(() => {
+          btn.innerText = originalText;
+          btn.style.background = 'linear-gradient(145deg, #d4af37, #b8860b)';
+          btn.style.pointerEvents = 'auto';
+        }, 4000);
+      });
+    })();
+  </script>
+</body>
+</html>
